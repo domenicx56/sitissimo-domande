@@ -1,263 +1,119 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IL SITISSIMO DOMANDE</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{text-align:center;background:#192d4a;padding:25px 10px;border-bottom:3px solid #477cf5}
-h1{font-size:clamp(25px,5vw,38px);margin:5px}
-header p{color:#c3d1e5}
-main{max-width:1100px;margin:auto;padding:16px}
-.card{background:#1b2b42;border:1px solid #344d6d;border-radius:15px;padding:18px;margin:14px 0}
-h2{color:#91b5ff;margin-top:0}
-button{border:0;border-radius:9px;padding:12px 15px;background:#3978ed;color:white;font-weight:bold;cursor:pointer;margin:4px}
-button:disabled{opacity:.45;cursor:not-allowed}
-input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #526783;background:#101827;color:white;margin:8px 0;font-size:16px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
-.categories button{background:#2b4262}
-.categories button.active{background:#3978ed;outline:2px solid white}
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.player{background:#243a58;border-radius:12px;padding:13px;border:2px solid transparent}
-.player.active{border-color:#65a3ff}
-.player h3{text-align:center;margin:5px}
-.score{text-align:center;font-size:27px;color:#52dda0;font-weight:bold;margin:8px}
-.board{display:flex;flex-direction:column;gap:4px;max-width:160px;margin:10px auto}
-.square{height:19px;border-radius:4px;background:#40516a;text-align:center;font-size:11px;padding:3px}
-.square.filled{background:#18a66c}
-.hint{width:100%;display:block;text-align:left;background:#2c405c;margin:7px 0}
-.hint.revealed{background:#205744}
-.message{padding:12px;border-radius:9px;background:#263f5a;margin:10px 0}
-.hidden{display:none!important}
-.admin{border-color:#c49b4c}
-small{color:#c3d1e5}
-footer{text-align:center;color:#8da0ba;padding:25px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IL SITISSIMO DOMANDE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
 <header>
-<h1>IL SITISSIMO DOMANDE</h1>
-<p>4 giocatori · 20 punti · Una sola sfida!</p>
+  <h1>IL SITISSIMO DOMANDE</h1>
+  <p>La grande sfida della conoscenza!</p>
+  <span>🏆 4 GIOCATORI · 20 PUNTI</span>
 </header>
 
 <main>
 
-<section class="card">
-<h2>👥 I giocatori</h2>
-<div class="players" id="players"></div>
-</section>
+  <section class="card">
+    <h2>👥 I quattro giocatori</h2>
+    <div id="players" class="players"></div>
+  </section>
 
-<section class="card">
-<h2>🎯 Scegli una categoria</h2>
-<div class="categories" id="categories"></div>
-</section>
+  <section class="card">
+    <h2>📚 Scegli una categoria</h2>
+    <div id="categories" class="categories"></div>
+  </section>
 
-<section class="card" id="game">
-<h2 id="gameTitle">Benvenuti al quiz!</h2>
-<p id="question">Scegli un giocatore e una categoria per iniziare.</p>
+  <section class="card game">
+    <h2 id="gameTitle">Benvenuti al quiz!</h2>
+    <p id="level"></p>
+    <h3 id="question">Scegli un giocatore e una categoria per iniziare.</h3>
 
-<div id="hints" class="hidden">
-<h3>💡 Carte degli indizi</h3>
-<div id="hintButtons"></div>
-</div>
+    <div id="hints" class="hidden">
+      <h3>💡 Scopri gli indizi</h3>
+      <div id="hintButtons"></div>
+    </div>
 
-<div id="answerArea" class="hidden">
-<h3>✍️ La tua risposta</h3>
-<input id="answer" placeholder="Scrivi qui la risposta">
-<button onclick="checkAnswer()">Controlla risposta</button>
-<div id="feedback" aria-live="polite"></div>
-<button id="next" class="hidden" onclick="nextQuestion()">Prossima domanda →</button>
-</div>
-</section>
+    <div id="answerArea" class="hidden">
+      <h3>✍️ Scrivi la tua risposta</h3>
+      <input id="answer" placeholder="Scrivi qui la risposta..." autocomplete="off">
+      <button id="checkButton">Controlla risposta</button>
+      <div id="feedback" aria-live="polite"></div>
+      <button id="nextButton" class="hidden">Prossima domanda →</button>
+    </div>
+  </section>
 
-<section class="card">
-<h2>🏆 Regole dei punti</h2>
-<p>🟢 Nessun aiuto: <b>5 punti</b></p>
-<p>🔵 Un indizio: <b>3 punti</b></p>
-<p>🟠 Due indizi: <b>2 punti</b></p>
-<p>🟣 Tre indizi: <b>1 punto</b></p>
-</section>
+  <section class="card">
+    <h2>⭐ Regole dei punti</h2>
+    <p>🟢 Senza indizi: <strong>5 punti</strong></p>
+    <p>🔵 Con un indizio: <strong>3 punti</strong></p>
+    <p>🟠 Con due indizi: <strong>2 punti</strong></p>
+    <p>🟣 Con tre indizi: <strong>1 punto</strong></p>
+  </section>
 
-<section id="victory" class="card hidden" style="text-align:center">
-<h2>🏆 ABBIAMO UN VINCITORE!</h2>
-<p id="winner"></p>
-<button onclick="newMatch()">Nuova partita</button>
-</section>
+  <section id="victory" class="card hidden">
+    <h2>🏆 ABBIAMO UN VINCITORE!</h2>
+    <h3 id="winner"></h3>
+    <button id="newMatchButton">Nuova partita</button>
+  </section>
 
-<section class="card admin">
-<h2>🛠️ Pannello moderatore</h2>
-<p>Account amministratore designato: <b>wewe31035@gmail.com</b></p>
-<button onclick="document.getElementById('adminPanel').classList.toggle('hidden')">Apri pannello</button>
+  <section class="card admin">
+    <h2>🛠️ Pannello moderatore</h2>
+    <p>Amministratore designato: wewe31035@gmail.com</p>
+    <button id="adminButton">Apri pannello</button>
 
-<div id="adminPanel" class="hidden">
-<hr>
-<h3>Aggiungi una domanda</h3>
-<label>Categoria</label>
-<select id="nc">
-<option>Sport</option><option>Calcio</option><option>Storia</option>
-<option>Geografia</option><option>Musica</option><option>Cinema</option>
-<option>Videogiochi</option><option>Scienza</option>
-<option>Cultura generale</option><option>Misteri</option>
-</select>
-<label>Domanda</label><input id="nq">
-<label>Risposta corretta</label><input id="na">
-<label>Primo indizio</label><input id="nh1">
-<label>Secondo indizio</label><input id="nh2">
-<label>Terzo indizio</label><input id="nh3">
-<button onclick="addQuestion()">Salva domanda</button>
-<p id="adminMsg"></p>
-<div id="questionList"></div>
-</div>
-</section>
+    <div id="adminPanel" class="hidden">
+      <hr>
+      <h3>➕ Aggiungi una domanda</h3>
+
+      <label for="nc">Categoria</label>
+      <select id="nc"></select>
+
+      <label for="nl">Difficoltà</label>
+      <select id="nl">
+        <option>Scuole superiori</option>
+        <option>Università</option>
+        <option>Cultura generale</option>
+      </select>
+
+      <label for="nq">Domanda</label>
+      <input id="nq" placeholder="Scrivi la domanda">
+
+      <label for="na">Risposta corretta</label>
+      <input id="na" placeholder="Scrivi la risposta">
+
+      <label for="nh1">Primo indizio</label>
+      <input id="nh1" placeholder="Primo indizio">
+
+      <label for="nh2">Secondo indizio</label>
+      <input id="nh2" placeholder="Secondo indizio">
+
+      <label for="nh3">Terzo indizio</label>
+      <input id="nh3" placeholder="Terzo indizio">
+
+      <button id="addButton">Salva domanda</button>
+      <p id="adminMsg" aria-live="polite"></p>
+
+      <h3>Archivio domande</h3>
+      <div id="questionList"></div>
+
+      <hr>
+      <h3>Backup delle domande</h3>
+      <button id="exportButton">Esporta domande</button>
+      <label for="importFile">Importa archivio JSON</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+      <button id="importButton">Importa domande</button>
+    </div>
+  </section>
 
 </main>
-<footer>IL SITISSIMO DOMANDE · Buon divertimento!</footer>
 
-<script>
-const defaults=[
-["Geografia","Qual è la capitale della Francia?","parigi",["È una città europea.","È attraversata dalla Senna.","È famosa per la Torre Eiffel."]],
-["Scienza","Qual è il pianeta più grande del sistema solare?","giove",["È un pianeta gassoso.","Ha la Grande Macchia Rossa.","Inizia con G."]],
-["Sport","Quanti giocatori ha una squadra di calcio in campo?","11",["Sono più di dieci.","Il portiere è compreso.","Sono undici."]],
-["Storia","In quale anno è finita la Seconda guerra mondiale?","1945",["È nel Novecento.","È negli anni Quaranta.","Termina con 45."]],
-["Musica","Quante note ha la scala musicale fondamentale?","7",["Sono meno di dieci.","Si cantano in successione.","Do, re, mi, fa, sol, la, si."]],
-["Cinema","Come si chiama il mago protagonista della saga di J.K. Rowling?","harry potter",["È un personaggio immaginario.","Frequenta una scuola di magia.","Il suo cognome è Potter."]],
-["Calcio","Quale paese ha vinto i Mondiali di calcio 2006?","italia",["È europeo.","La finale fu contro la Francia.","È il paese degli Azzurri."]],
-["Videogiochi","Come si chiama il famoso idraulico della Nintendo?","mario",["È un personaggio videoludico.","Indossa un cappello rosso.","Si chiama Mario."]],
-["Cultura generale","Quanti giorni ha una settimana?","7",["È composta da meno di dieci giorni.","Comprende sabato e domenica.","Sono sette."]],
-["Misteri","Come si chiama il mostro leggendario di Loch Ness?","nessie",["È legato alla Scozia.","Si dice viva in un lago.","Si chiama Nessie."]]
-];
+<footer>
+  IL SITISSIMO DOMANDE · Mettiti alla prova!
+</footer>
 
-let questions=JSON.parse(localStorage.getItem("sd_questions")||"null")||defaults.map(x=>({category:x[0],q:x[1],a:x[2],h:x[3]}));
-let scores=JSON.parse(localStorage.getItem("sd_scores")||"[0,0,0,0]");
-let names=JSON.parse(localStorage.getItem("sd_names")||'["Giocatore 1","Giocatore 2","Giocatore 3","Giocatore 4"]');
-let player=0,category="",current=null,revealed=0,answered=false,used=[];
-
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N} ]/gu,"").trim().replace(/\s+/g," ");
-
-function save(){
-localStorage.setItem("sd_questions",JSON.stringify(questions));
-localStorage.setItem("sd_scores",JSON.stringify(scores));
-localStorage.setItem("sd_names",JSON.stringify(names));
-}
-
-function renderPlayers(){
-let el=document.getElementById("players");el.innerHTML="";
-names.forEach((name,i)=>{
-let box=document.createElement("div");
-box.className="player"+(player===i?" active":"");
-let title=document.createElement("h3");title.textContent=name;
-let edit=document.createElement("input");edit.value=name;
-edit.setAttribute("aria-label","Nome giocatore "+(i+1));
-edit.onchange=()=>{names[i]=edit.value.trim()||"Giocatore "+(i+1);save();renderPlayers();};
-let sc=document.createElement("div");sc.className="score";sc.textContent=scores[i]+"/20";
-let board=document.createElement("div");board.className="board";
-for(let n=1;n<=20;n++){
-let sq=document.createElement("div");
-sq.className="square"+(n<=scores[i]?" filled":"");
-sq.textContent=n<=scores[i]?"✓ "+n:n;
-board.appendChild(sq);
-}
-let choose=document.createElement("button");choose.textContent="Scegli giocatore";
-choose.onclick=()=>{player=i;renderPlayers();};
-box.append(title,edit,sc,board,choose);el.appendChild(box);
-});
-}
-
-function renderCategories(){
-let el=document.getElementById("categories");el.innerHTML="";
-[...new Set(questions.map(q=>q.category))].forEach(c=>{
-let b=document.createElement("button");b.textContent=c;
-if(category===c)b.classList.add("active");
-b.onclick=()=>{category=c;used=[];renderCategories();nextQuestion();};
-el.appendChild(b);
-});
-}
-
-function nextQuestion(){
-if(scores[player]>=20)return showWinner();
-let available=questions.filter(q=>q.category===category&&!used.includes(q));
-if(!available.length){
-document.getElementById("question").textContent="Hai terminato le domande di questa categoria. Scegline un'altra!";
-document.getElementById("hints").classList.add("hidden");
-document.getElementById("answerArea").classList.add("hidden");return;
-}
-current=available[Math.floor(Math.random()*available.length)];
-used.push(current);revealed=0;answered=false;
-document.getElementById("gameTitle").textContent=names[player]+" – "+category;
-document.getElementById("question").textContent=current.q;
-document.getElementById("hints").classList.remove("hidden");
-document.getElementById("answerArea").classList.remove("hidden");
-document.getElementById("answer").value="";
-document.getElementById("feedback").textContent="";
-document.getElementById("next").classList.add("hidden");
-renderHints();
-}
-
-function renderHints(){
-let el=document.getElementById("hintButtons");el.innerHTML="";
-["Primo indizio","Secondo indizio","Terzo indizio"].forEach((name,i)=>{
-let b=document.createElement("button");b.className="hint";
-b.innerHTML="<b>"+name+"</b><br><small>"+(i<revealed?current.h[i]:"Clicca per scoprire")+"</small>";
-b.disabled=i!==revealed||answered;
-if(i<revealed)b.classList.add("revealed");
-b.onclick=()=>{revealed++;renderHints();};
-el.appendChild(b);
-});
-}
-
-function checkAnswer(){
-if(answered||!current)return;
-let value=norm(document.getElementById("answer").value);
-if(!value){document.getElementById("feedback").textContent="Scrivi una risposta!";return;}
-if(value===norm(current.a)){
-let earned=[5,3,2,1][revealed];
-scores[player]=Math.min(20,scores[player]+earned);
-answered=true;save();renderPlayers();
-document.getElementById("feedback").innerHTML="<div class='message'>✅ Risposta corretta! +"+earned+" punti!</div>";
-document.getElementById("next").classList.remove("hidden");
-renderHints();
-if(scores[player]>=20)showWinner();
-}else{
-document.getElementById("feedback").innerHTML="<div class='message'>❌ Risposta non corretta. Puoi riprovare!</div>";
-}
-}
-
-function showWinner(){
-document.getElementById("winner").textContent=names[player]+" ha raggiunto 20 punti!";
-document.getElementById("victory").classList.remove("hidden");
-}
-
-function newMatch(){
-scores=[0,0,0,0];used=[];save();renderPlayers();
-document.getElementById("victory").classList.add("hidden");
-document.getElementById("question").textContent="Scegli una categoria per iniziare.";
-document.getElementById("hints").classList.add("hidden");
-document.getElementById("answerArea").classList.add("hidden");
-}
-
-function addQuestion(){
-let val=id=>document.getElementById(id).value.trim();
-let q={category:val("nc"),q:val("nq"),a:norm(val("na")),h:[val("nh1"),val("nh2"),val("nh3")]};
-if(!q.q||!q.a||q.h.some(x=>!x)){document.getElementById("adminMsg").textContent="Compila tutti i campi.";return;}
-questions.push(q);save();renderCategories();renderQuestionList();
-document.getElementById("adminMsg").textContent="Domanda salvata!";
-["nq","na","nh1","nh2","nh3"].forEach(id=>document.getElementById(id).value="");
-}
-
-function renderQuestionList(){
-let el=document.getElementById("questionList");el.innerHTML="<h3>Domande inserite</h3>";
-questions.forEach((q,i)=>{
-let p=document.createElement("p");p.textContent=q.category+" – "+q.q+" ";
-let b=document.createElement("button");b.textContent="Elimina";
-b.onclick=()=>{questions.splice(i,1);save();renderCategories();renderQuestionList();};
-p.appendChild(b);el.appendChild(p);
-});
-}
-
-renderPlayers();renderCategories();
-</script>
 </body>
 </html>
