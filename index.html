@@ -1,119 +1,85 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IL SITISSIMO DOMANDE</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IL SITISSIMO DOMANDE</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-
 <header>
-  <h1>IL SITISSIMO DOMANDE</h1>
-  <p>La grande sfida della conoscenza!</p>
-  <span>🏆 4 GIOCATORI · 20 PUNTI</span>
+<h1>IL SITISSIMO DOMANDE</h1>
+<p>🏆 La grande sfida della conoscenza!</p>
+<p>4 GIOCATORI · 20 PUNTI</p>
 </header>
-
 <main>
-
-  <section class="card">
-    <h2>👥 I quattro giocatori</h2>
-    <div id="players" class="players"></div>
-  </section>
-
-  <section class="card">
-    <h2>📚 Scegli una categoria</h2>
-    <div id="categories" class="categories"></div>
-  </section>
-
-  <section class="card game">
-    <h2 id="gameTitle">Benvenuti al quiz!</h2>
-    <p id="level"></p>
-    <h3 id="question">Scegli un giocatore e una categoria per iniziare.</h3>
-
-    <div id="hints" class="hidden">
-      <h3>💡 Scopri gli indizi</h3>
-      <div id="hintButtons"></div>
-    </div>
-
-    <div id="answerArea" class="hidden">
-      <h3>✍️ Scrivi la tua risposta</h3>
-      <input id="answer" placeholder="Scrivi qui la risposta..." autocomplete="off">
-      <button id="checkButton">Controlla risposta</button>
-      <div id="feedback" aria-live="polite"></div>
-      <button id="nextButton" class="hidden">Prossima domanda →</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>⭐ Regole dei punti</h2>
-    <p>🟢 Senza indizi: <strong>5 punti</strong></p>
-    <p>🔵 Con un indizio: <strong>3 punti</strong></p>
-    <p>🟠 Con due indizi: <strong>2 punti</strong></p>
-    <p>🟣 Con tre indizi: <strong>1 punto</strong></p>
-  </section>
-
-  <section id="victory" class="card hidden">
-    <h2>🏆 ABBIAMO UN VINCITORE!</h2>
-    <h3 id="winner"></h3>
-    <button id="newMatchButton">Nuova partita</button>
-  </section>
-
-  <section class="card admin">
-    <h2>🛠️ Pannello moderatore</h2>
-    <p>Amministratore designato: wewe31035@gmail.com</p>
-    <button id="adminButton">Apri pannello</button>
-
-    <div id="adminPanel" class="hidden">
-      <hr>
-      <h3>➕ Aggiungi una domanda</h3>
-
-      <label for="nc">Categoria</label>
-      <select id="nc"></select>
-
-      <label for="nl">Difficoltà</label>
-      <select id="nl">
-        <option>Scuole superiori</option>
-        <option>Università</option>
-        <option>Cultura generale</option>
-      </select>
-
-      <label for="nq">Domanda</label>
-      <input id="nq" placeholder="Scrivi la domanda">
-
-      <label for="na">Risposta corretta</label>
-      <input id="na" placeholder="Scrivi la risposta">
-
-      <label for="nh1">Primo indizio</label>
-      <input id="nh1" placeholder="Primo indizio">
-
-      <label for="nh2">Secondo indizio</label>
-      <input id="nh2" placeholder="Secondo indizio">
-
-      <label for="nh3">Terzo indizio</label>
-      <input id="nh3" placeholder="Terzo indizio">
-
-      <button id="addButton">Salva domanda</button>
-      <p id="adminMsg" aria-live="polite"></p>
-
-      <h3>Archivio domande</h3>
-      <div id="questionList"></div>
-
-      <hr>
-      <h3>Backup delle domande</h3>
-      <button id="exportButton">Esporta domande</button>
-      <label for="importFile">Importa archivio JSON</label>
-      <input type="file" id="importFile" accept=".json,application/json">
-      <button id="importButton">Importa domande</button>
-    </div>
-  </section>
-
+<section class="card">
+<h2>👥 Giocatori e tabelloni</h2>
+<div id="players" class="players"></div>
+</section>
+<section class="card">
+<h2>📚 Scegli una categoria</h2>
+<div id="categories" class="categories"></div>
+</section>
+<section class="card">
+<h2 id="gameTitle">Benvenuti!</h2>
+<p id="level"></p>
+<h3 id="question">Scegli un giocatore e una categoria!</h3>
+<div id="visualChallenge" class="hidden">
+<h3>🖼️ PROVA VISIVA</h3>
+<img id="challengeImage" alt="Immagine della domanda">
+<p id="visualQuestion"></p>
+</div>
+<div id="hints" class="hidden">
+<h3>💡 Scopri gli indizi</h3>
+<div id="hintButtons"></div>
+</div>
+<div id="answerArea" class="hidden">
+<h3>✍️ Scrivi la risposta</h3>
+<input id="answer" placeholder="La tua risposta..." autocomplete="off">
+<button id="checkButton">Controlla risposta</button>
+<div id="feedback" aria-live="polite"></div>
+<button id="nextButton" class="hidden">Prossima domanda →</button>
+</div>
+</section>
+<section class="card">
+<h2>⭐ Punteggi</h2>
+<p>Senza indizi: <b>5 punti</b></p>
+<p>Un indizio: <b>3 punti</b></p>
+<p>Due indizi: <b>2 punti</b></p>
+<p>Tre indizi: <b>1 punto</b></p>
+</section>
+<section id="victory" class="card hidden">
+<h2>🏆 VINCITORE!</h2>
+<h3 id="winner"></h3>
+<button id="newMatchButton">Nuova partita</button>
+</section>
+<section class="card admin">
+<h2>🛠️ Pannello moderatore</h2>
+<p>Amministratore designato: wewe31035@gmail.com</p>
+<button id="adminButton">Apri pannello</button>
+<div id="adminPanel" class="hidden">
+<label for="nc">Categoria</label><select id="nc"></select>
+<label for="nl">Difficoltà</label>
+<select id="nl"><option>Scuole superiori</option><option>Università</option><option>Cultura generale</option></select>
+<label for="nq">Domanda</label><input id="nq">
+<label for="na">Risposta</label><input id="na" placeholder="Per più risposte alternative separale con |">
+<label for="nh1">Primo indizio</label><input id="nh1">
+<label for="nh2">Secondo indizio</label><input id="nh2">
+<label for="nh3">Terzo indizio</label><input id="nh3">
+<label for="nimage">URL immagine (facoltativo, per una prova visiva)</label><input id="nimage" type="url" placeholder="https://...">
+<button id="addButton">Aggiungi domanda</button>
+<p id="adminMsg" aria-live="polite"></p>
+<div id="questionList"></div>
+<hr>
+<h3>Backup domande</h3>
+<button id="exportButton">Esporta domande</button>
+<label for="importFile">Importa archivio JSON</label><input type="file" id="importFile" accept=".json,application/json">
+<button id="importButton">Importa domande</button>
+</div>
+</section>
 </main>
-
-<footer>
-  IL SITISSIMO DOMANDE · Mettiti alla prova!
-</footer>
-
+<footer>IL SITISSIMO DOMANDE 🏆</footer>
 </body>
 </html>
